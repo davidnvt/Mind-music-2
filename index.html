@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Earworms | Music in the Mind | IELTS VĂN THẮNG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --b1-color: #e6b422;
+            --b2-color: #2c9c6e;
+            --c1-color: #d45c8c;
+            --c2-color: #9b59b6;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body { font-family: 'Inter', sans-serif; background: #eef2f9; height: 100vh; overflow: hidden; font-size: 0.8rem; color: #1e2f3c; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 50%; background: #fff; overflow-y: auto; padding: 1.6rem 1.8rem; border-right: 1px solid var(--border-light); box-shadow: 2px 0 12px rgba(0,0,0,0.02); }
+        .quiz-section { width: 50%; background: #f8fafd; overflow-y: auto; padding: 1.6rem 1.5rem; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.4rem; letter-spacing: -0.2px; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.7rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 1rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 0.3rem 0 0.8rem; }
+        .legend { display: flex; justify-content: center; gap: 1rem; margin: 0 0 1.2rem 0; position: sticky; top: 0; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); padding: 0.4rem 0.8rem; border-radius: 60px; z-index: 10; }
+        .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.65rem; padding: 3px 10px; border-radius: 40px; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .dot span { width: 10px; height: 10px; border-radius: 20px; display: inline-block; }
+        .v { cursor: pointer; position: relative; display: inline-block; font-weight: 600; border-radius: 10px; padding: 0 2px; transition: background 0.1s; }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid var(--b1-color); }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid var(--b2-color); }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid var(--c1-color); }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid var(--c2-color); }
+        .dynamic-tooltip { position: fixed; z-index: 10000; background: #1e2f3c; color: #f0f3f8; border-radius: 20px; padding: 12px 16px; width: 340px; max-width: 85vw; font-size: 0.7rem; line-height: 1.45; box-shadow: 0 15px 30px rgba(0,0,0,0.3); pointer-events: none; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 5px; font-size: 0.75rem; }
+        .dynamic-tooltip i { font-size: 0.6rem; color: #bfd7e5; display: inline-block; margin-bottom: 6px; }
+        .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 5px; color: #b9e6c9; font-size: 0.65rem; }
+        .dynamic-tooltip .context { margin-top: 4px; color: #ffd966; font-size: 0.65rem; font-style: italic; }
+        p { font-family: 'Merriweather', serif; font-size: 0.75rem; line-height: 1.6; margin-bottom: 0.9rem; text-align: justify; }
+        .vocab-table { width: 100%; border-collapse: collapse; margin: 2rem 0; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.04); font-size: 0.65rem; }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48, #2c5a6e); color: white; padding: 10px 8px; font-weight: 600; font-size: 0.7rem; }
+        .vocab-table td { padding: 8px 8px; border-bottom: 1px solid #eef2f8; }
+        .level-badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 0.55rem; font-weight: 600; margin-left: 6px; }
+        .quiz-card { background: var(--quiz-bg); border-radius: 22px; margin-bottom: 24px; padding: 1.1rem 1.3rem; box-shadow: var(--card-shadow); border: 1px solid #eef2f8; }
+        .section-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.8rem; color: #1f3e48; border-left: 4px solid var(--b2-color); padding-left: 10px; }
+        .matching-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.7rem; }
+        .matching-table th, .matching-table td { border: 1px solid #e2e9f0; padding: 8px 4px; text-align: center; vertical-align: middle; }
+        .matching-table th:first-child, .matching-table td:first-child { text-align: left; background: #fefaf0; font-weight: 600; }
+        .matching-table th { background: #f1f5f9; font-weight: 700; font-size: 0.7rem; }
+        .radio-cell input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--b2-color); margin: 0; }
+        .people-match-item { display: flex; align-items: flex-start; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+        .people-statement { flex: 3; font-size: 0.75rem; background: #faf9fe; padding: 6px 12px; border-radius: 18px; line-height: 1.4; }
+        .people-select { width: 150px; padding: 6px 8px; border-radius: 40px; border: 1px solid #cbd5e1; background: white; font-size: 0.7rem; font-weight: 500; cursor: pointer; }
+        .summary-input { display: inline-block; width: 110px; margin: 0 5px; vertical-align: middle; }
+        .summary-input input { width: 100%; padding: 5px 8px; font-size: 0.7rem; border-radius: 40px; border: 1.5px solid #d0dae5; text-align: center; background: white; font-weight: 500; }
+        .btn-submit { background: var(--b2-color); color: white; border: none; padding: 10px 18px; border-radius: 44px; font-weight: 700; font-size: 0.75rem; cursor: pointer; width: 100%; transition: 0.2s; margin-top: 12px; box-shadow: 0 2px 6px rgba(44,156,110,0.2); }
+        .btn-submit:hover { background: #237d56; transform: scale(0.98); }
+        .score-area { background: linear-gradient(105deg, #1f3e48, #17323b); border-radius: 40px; padding: 10px 18px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.8rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 5px 14px; cursor: pointer; font-size: 0.7rem; transition: 0.2s; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); }
+        .explanation-box { background: #eef2f9; border-radius: 16px; padding: 10px 14px; font-size: 0.7rem; margin-top: 10px; border-left: 4px solid var(--b2-color); display: none; line-height: 1.45; }
+        .explanation-box.show { display: block; }
+        .word-detail { background: #fff2df; border-radius: 12px; padding: 5px 10px; margin-top: 6px; font-size: 0.65rem; }
+        hr { margin: 14px 0; border-color: #e2e9f0; }
+        @media (max-width: 950px) { body { overflow: auto; height: auto; } .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; } }
+        .badge-passage { background: #eef2fa; padding: 5px 12px; border-radius: 60px; font-size: 0.65rem; font-weight: 500; color: #2c5a6e; }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE (full text with vocabulary highlights) -->
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-headphones"></i> MIND MUSIC<br><span style="font-size:0.85rem; font-style:italic;">Scientists investigate 'earworms', the music we can't get out of our head</span></h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> IELTS VĂN THẮNG - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 8 paragraphs (A-H)</span>
+            </div>
+        </div>
+
+        <!-- Vocabulary legend -->
+        <div class="legend">
+            <div class="dot"><span style="background: var(--b1-color);"></span> B1</div>
+            <div class="dot"><span style="background: var(--b2-color);"></span> B2</div>
+            <div class="dot"><span style="background: var(--c1-color);"></span> C1</div>
+            <div class="dot"><span style="background: var(--c2-color);"></span> C2</div>
+        </div>
+
+        <!-- PASSAGE with additional highlights: upbeat, uptempo, fixates on -->
+        <p><strong class="section-letter">A.</strong> Ever had a song <span class="v b2" data-word="stuck">stuck</span> in your head, playing on an endless <span class="v b2" data-word="loop">loop</span>? Scientists call them '<span class="v c1" data-word="involuntary" data-level="c1">involuntary</span> <span class="v b2" data-word="musical images" data-level="b2">musical images</span>', or '<span class="v b2" data-word="earworm">earworms</span>', and a wave of new research is shining light on why they occur and what can be learned from them. Some <span class="v c1" data-word="neuroscientists" data-level="c1">neuroscientists</span> and <span class="v b2" data-word="cognitive" data-level="b2">cognitive</span> <span class="v b2" data-word="psychologists" data-level="b2">psychologists</span> are studying earworms to explore the <span class="v c1" data-word="mysteries" data-level="c1">mysteries</span> of <span class="v b2" data-word="memory" data-level="b2">memory</span> and the part of the brain that is beyond our <span class="v c1" data-word="conscious" data-level="c1">conscious</span> <span class="v b2" data-word="control" data-level="b2">control</span>. The idea that we have full control over our thought <span class="v b2" data-word="processes" data-level="b2">processes</span> is an <span class="v c1" data-word="illusion" data-level="c1">illusion</span>,' says psychologist Lauren Stewart, who founded the master's program in music, mind and brain at Goldsmiths, University of London, UK, where recent research has taken place. Researchers haven't been able to watch what happens in the brain when earworms occur, because they happen <span class="v c1" data-word="unpredictably" data-level="c1">unpredictably</span>. Much of what is known about them comes from surveys, <span class="v b2" data-word="questionnaire">questionnaires</span>, diaries and lab experiments.</p>
+
+        <p><strong class="section-letter">B.</strong> A Goldsmiths study published in the journal Memory and Cognition this year showed that the singing we hear in our heads tends to be true to actual recordings. Researchers had 17 volunteers <span class="v b2" data-word="tap to the beat">tap to the beat</span> of any earworm they heard during a four-day period while a device attached to their <span class="v b1" data-word="wrist" data-level="b1">wrist</span> recorded their movements. The tapping <span class="v b2" data-word="tempos" data-level="b2">tempos</span> were within 10% of the tempos of the original recordings. Another Goldsmith's study, published this year in Consciousness and Cognition, found that people who report hearing earworms often, and find them most <span class="v c1" data-word="intrusive" data-level="c1">intrusive</span>, have slightly different brain structures, with more <span class="v b2" data-word="gray matter" data-level="b2">gray matter</span> in areas associated with processing <span class="v b2" data-word="emotions" data-level="b2">emotions</span>.</p>
+
+        <p><strong class="section-letter">C.</strong> Studies also show that the music in our heads often starts playing during times of '<span class="v b2" data-word="low cognitive load" data-level="b2">low cognitive load</span>', such as while showering, getting dressed, walking, or doing chores. Dr Stewart likens earworms to '<span class="v c1" data-word="sonic screen savers" data-level="c1">sonic screen savers</span>' that keep the mind <span class="v b1" data-word="entertained" data-level="b1">entertained</span> while it is otherwise <span class="v b2" data-word="unoccupied">unoccupied</span>. She and her colleagues tested that theory by having volunteers listen to songs and giving them various tasks afterwards. The volunteers who sat <span class="v b2" data-word="idly">idly</span> for the next five minutes were the most likely to report hearing the music in their heads. Dr Stewart observed that the more <span class="v b2" data-word="challenging" data-level="b2">challenging</span> the activity, the less likely the volunteers were to hear the music. Diary studies also show songs tend to match people's moods and therefore they are not random. If you are energized and <span class="v b2" data-word="upbeat">upbeat</span>, an earworm that occurs is likely to be <span class="v b2" data-word="uptempo">uptempo</span> too.</p>
+
+        <p><strong class="section-letter">D.</strong> Songs the brain <span class="v c1" data-word="fixates on">fixates on</span> are usually those it has been <span class="v b2" data-word="exposed">exposed</span> to recently, surveys show, which is why <span class="v b2" data-word="tunes">tunes</span> getting heavy radio play frequently top the earworm charts. Even <span class="v b2" data-word="tunes">tunes</span> you may have heard but didn't pay attention to can <span class="v b2" data-word="worm">worm</span> their way into your <span class="v b2" data-word="subconscious" data-level="b2">subconscious</span>, says Ira Hyman, a psychologist at Western Washington University in Bellingham, USA. In an unpublished study there, participants who listened to music while doing other tasks were more likely to report that the songs returned as earworms later on, compared with participants who simply listened.</p>
+
+        <p><strong class="section-letter">E.</strong> Some earworms are just <span class="v b2" data-word="fragments" data-level="b2">fragments</span> of a song that repeat like a broken record. So, when the mind hits a part of a song it can't remember, it <span class="v b2" data-word="loops">loops</span> back rather than moving on. That could make an earworm even more <span class="v c1" data-word="entrenched" data-level="c1">entrenched</span>, Dr Hyman says. According to a theory known as the Zeigarnik effect, named for a Soviet psychologist, Bluma Zeigarnik, unfinished thoughts and activities weigh on the mind more heavily than those that are completed, although experiments exposing students to interrupted songs have <span class="v c1" data-word="yielded">yielded</span> <span class="v c1" data-word="mixed results" data-level="c1">mixed results</span>.</p>
+
+        <p><strong class="section-letter">F.</strong> Researchers say they can't <span class="v c1" data-word="pinpoint">pinpoint</span> a <span class="v b2" data-word="spot">spot</span> in the brain where earworms live. <span class="v c1" data-word="Imaging" data-level="c1">Imaging</span> studies by Andrea Halpern at Bucknell University, in Lewisburg, USA, have shown that <span class="v c1" data-word="deliberately">deliberately</span> imagining music and actually listening to music <span class="v c1" data-word="activate" data-level="c1">activate</span> many of the same <span class="v c2" data-word="neurological networks" data-level="c2">neurological networks</span>. Dr Halpern's earlier studies showed that when subjects listened to the first few notes of familiar music, areas in the right frontal and superior <span class="v c1" data-word="temporal" data-level="c1">temporal</span> portions of the brain became activated, along with the supplementary motor area at the top, which is typically involved in remembering <span class="v b2" data-word="sequences" data-level="b2">sequences</span>. When the same subjects listened to unfamiliar music and were asked to <span class="v b2" data-word="recall">recall</span> it, there was activity in the left <span class="v c1" data-word="frontal">frontal</span> portions of the brain instead.</p>
+
+        <p><strong class="section-letter">G.</strong> One factor that makes some songs stick might be <span class="v b2" data-word="repetition" data-level="b2">repetition</span>. 'Repetition leads to <span class="v b2" data-word="familiarity" data-level="b2">familiarity</span> which leads to <span class="v c1" data-word="anticipation" data-level="c1">anticipation</span>, which is satisfied by hearing the song,' says John Seabrook, author of The Song Machine: Inside the Hit Factory, about how producers pump pop songs full of <span class="v c1" data-word="aural hooks">aural 'hooks</span>', the <span class="v c1" data-word="punchy">punchy</span> <span class="v c1" data-word="melodic" data-level="c1">melodic</span> phrases designed to target the brain and leave it wanting more. The researchers are comparing the <span class="v c1" data-word="melodic structure" data-level="c1">melodic structure</span> of 100 often-mentioned songs with 100 similarly popular songs that weren't <span class="v b2" data-word="cited">cited</span> as earworms, to assess the difference. Songs with earworm <span class="v c1" data-word="potential" data-level="c1">potential</span> appear to share certain <span class="v b2" data-word="features" data-level="b2">features</span>: a repeating pattern of ups and downs in pitch, and an <span class="v c1" data-word="irregular" data-level="c1">irregular</span> musical <span class="v c1" data-word="interval" data-level="c1">interval</span>.</p>
+
+        <p><strong class="section-letter">H.</strong> The researchers plan next to test their results in reverse, and play ringtones from songs of both the earworm and non earworm variety for volunteers several times a day to see which ones get stuck. Drs Stewart and Halpern are now working together to recruit survey participants for a study looking at whether people at different stages of life experience earworms differently. 'You can argue that older people might get them more often because they know more songs,' Dr Halpern says. 'But the few responses we have so far indicate that they have earworms less often. It could be that they don't play music as often as younger people do.'</p>
+
+        <!-- VOCABULARY TABLE (academic terms + newly added) -->
+        <table class="vocab-table" id="vocab-table">
+            <thead>退休<th>📖 Word</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonyms</th></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION (highlighted justification, intentionally, regulate) -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // -------------------- VOCABULARY DATA (including new words: upbeat, uptempo, fixates on, justification, intentionally, regulate) --------------------
+    const vocabulary = [
+        { w: "involuntary", lvl: "c1", en: "done without conscious control", vn: "không tự chủ, ngoài ý muốn", syn: "unintentional, automatic, spontaneous", ipa: "/ɪnˈvɒl.ən.ter.i/", context: "involuntary musical images" },
+        { w: "musical images", lvl: "b2", en: "sounds of music inside the mind", vn: "hình ảnh âm nhạc", syn: "inner music, mental tunes", ipa: "phrase", context: "involuntary musical images" },
+        { w: "neuroscientists", lvl: "c1", en: "scientists who study the nervous system", vn: "nhà khoa học thần kinh", syn: "brain researchers, neurobiologists", ipa: "/ˈnjʊə.rəʊ.saɪ.ən.tɪsts/", context: "neuroscientists studying earworms" },
+        { w: "cognitive", lvl: "b2", en: "related to mental processes", vn: "nhận thức", syn: "mental, intellectual, cerebral", ipa: "/ˈkɒɡ.nɪ.tɪv/", context: "cognitive psychologists" },
+        { w: "psychologists", lvl: "b2", en: "experts in human mind/behavior", vn: "nhà tâm lý học", syn: "therapists, behaviorists", ipa: "/saɪˈkɒl.ə.dʒɪsts/", context: "cognitive psychologists" },
+        { w: "mysteries", lvl: "c1", en: "things that are difficult to explain", vn: "bí ẩn", syn: "enigmas, puzzles, secrets", ipa: "/ˈmɪs.tər.iz/", context: "explore mysteries of memory" },
+        { w: "memory", lvl: "b2", en: "ability to store and recall information", vn: "trí nhớ", syn: "recollection, remembrance", ipa: "/ˈmem.ər.i/", context: "mysteries of memory" },
+        { w: "conscious", lvl: "c1", en: "aware and intentional", vn: "có ý thức", syn: "aware, mindful, deliberate", ipa: "/ˈkɒn.ʃəs/", context: "beyond conscious control" },
+        { w: "control", lvl: "b2", en: "power to direct or manage", vn: "kiểm soát", syn: "command, authority, regulation", ipa: "/kənˈtrəʊl/", context: "conscious control" },
+        { w: "processes", lvl: "b2", en: "series of actions or steps", vn: "quá trình", syn: "procedures, operations, methods", ipa: "/ˈprəʊ.ses.ɪz/", context: "thought processes" },
+        { w: "illusion", lvl: "c1", en: "false idea or belief", vn: "ảo tưởng", syn: "delusion, misconception, fantasy", ipa: "/ɪˈluː.ʒən/", context: "idea is an illusion" },
+        { w: "unpredictably", lvl: "c1", en: "in a way that cannot be foreseen", vn: "không thể đoán trước", syn: "unexpectedly, erratically", ipa: "/ˌʌn.prɪˈdɪk.tə.bli/", context: "happen unpredictably" },
+        { w: "wrist", lvl: "b1", en: "joint connecting hand to arm", vn: "cổ tay", syn: "carpus, wrist joint", ipa: "/rɪst/", context: "device attached to wrist" },
+        { w: "tempos", lvl: "b2", en: "speed or pace of music", vn: "nhịp độ", syn: "pace, speed, rhythm", ipa: "/ˈtem.pəʊz/", context: "tapping tempos" },
+        { w: "intrusive", lvl: "c1", en: "causing interruption or annoyance", vn: "xâm phạm, gây phiền nhiễu", syn: "invasive, disturbing, unwanted", ipa: "/ɪnˈtruː.sɪv/", context: "find them most intrusive" },
+        { w: "gray matter", lvl: "b2", en: "brain tissue containing nerve cells", vn: "chất xám", syn: "cerebral cortex, neural tissue", ipa: "phrase", context: "more gray matter" },
+        { w: "emotions", lvl: "b2", en: "strong feelings", vn: "cảm xúc", syn: "feelings, sentiments, passions", ipa: "/ɪˈməʊ.ʃənz/", context: "processing emotions" },
+        { w: "low cognitive load", lvl: "b2", en: "minimal mental effort", vn: "tải nhận thức thấp", syn: "easy mental state", ipa: "phrase", context: "times of low cognitive load" },
+        { w: "sonic screen savers", lvl: "c1", en: "sound-based mental entertainment", vn: "ảnh bảo vệ âm thanh", syn: "auditory diversions", ipa: "phrase", context: "sonic screen savers" },
+        { w: "entertained", lvl: "b1", en: "amused or occupied pleasantly", vn: "giải trí", syn: "amused, engaged, diverted", ipa: "/ˌen.təˈteɪnd/", context: "keep the mind entertained" },
+        { w: "challenging", lvl: "b2", en: "demanding, difficult", vn: "thách thức", syn: "demanding, tough, arduous", ipa: "/ˈtʃæl.ɪn.dʒɪŋ/", context: "more challenging activity" },
+        { w: "subconscious", lvl: "b2", en: "part of mind not fully aware", vn: "tiềm thức", syn: "unconscious, subliminal", ipa: "/sʌbˈkɒn.ʃəs/", context: "worm into your subconscious" },
+        { w: "fragments", lvl: "b2", en: "small parts broken off", vn: "mảnh vỡ", syn: "pieces, bits, scraps", ipa: "/ˈfræɡ.mənts/", context: "fragments of a song" },
+        { w: "entrenched", lvl: "c1", en: "firmly established", vn: "ăn sâu, bám rễ", syn: "ingrained, deep-rooted", ipa: "/ɪnˈtrentʃt/", context: "earworm even more entrenched" },
+        { w: "mixed results", lvl: "c1", en: "inconsistent outcomes", vn: "kết quả hỗn hợp", syn: "varied findings, inconclusive", ipa: "phrase", context: "yielded mixed results" },
+        { w: "Imaging", lvl: "c1", en: "technique to visualize internal structures", vn: "chụp ảnh (y học)", syn: "scanning, radiography", ipa: "/ˈɪm.ɪ.dʒɪŋ/", context: "Imaging studies" },
+        { w: "activate", lvl: "c1", en: "make active or operational", vn: "kích hoạt", syn: "trigger, stimulate, start", ipa: "/ˈæk.tɪ.veɪt/", context: "activate neurological networks" },
+        { w: "neurological networks", lvl: "c2", en: "interconnected brain systems", vn: "mạng lưới thần kinh", syn: "neural pathways", ipa: "phrase", context: "same neurological networks" },
+        { w: "temporal", lvl: "c1", en: "relating to the temple of the skull", vn: "thuộc thùy thái dương", syn: "temporal lobe", ipa: "/ˈtem.pər.əl/", context: "superior temporal portions" },
+        { w: "sequences", lvl: "b2", en: "ordered series", vn: "chuỗi, trình tự", syn: "orders, progressions", ipa: "/ˈsiː.kwən.sɪz/", context: "remembering sequences" },
+        { w: "repetition", lvl: "b2", en: "act of repeating", vn: "sự lặp lại", syn: "recurrence, iteration", ipa: "/ˌrep.əˈtɪʃ.ən/", context: "repetition leads to familiarity" },
+        { w: "familiarity", lvl: "b2", en: "being well known", vn: "sự quen thuộc", syn: "acquaintance, knowledge", ipa: "/fəˌmɪl.iˈær.ə.ti/", context: "leads to familiarity" },
+        { w: "anticipation", lvl: "c1", en: "expectation", vn: "sự mong đợi", syn: "expectancy, foresight", ipa: "/ænˌtɪs.ɪˈpeɪ.ʃən/", context: "leads to anticipation" },
+        { w: "melodic", lvl: "c1", en: "relating to melody", vn: "giai điệu", syn: "tuneful, harmonious", ipa: "/məˈlɒd.ɪk/", context: "melodic phrases" },
+        { w: "melodic structure", lvl: "c1", en: "organization of melody", vn: "cấu trúc giai điệu", syn: "melodic framework", ipa: "phrase", context: "melodic structure of songs" },
+        { w: "potential", lvl: "c1", en: "possibility, capability", vn: "tiềm năng", syn: "possibility, capacity", ipa: "/pəˈten.ʃəl/", context: "earworm potential" },
+        { w: "features", lvl: "b2", en: "distinctive characteristics", vn: "đặc điểm", syn: "traits, attributes", ipa: "/ˈfiː.tʃəz/", context: "share certain features" },
+        { w: "irregular", lvl: "c1", en: "not regular or even", vn: "không đều", syn: "uneven, inconsistent", ipa: "/ɪˈreɡ.jə.lər/", context: "irregular musical interval" },
+        { w: "interval", lvl: "c1", en: "distance between two pitches", vn: "quãng (nhạc)", syn: "gap, space, distance", ipa: "/ˈɪn.tə.vəl/", context: "musical interval" },
+        { w: "stuck", lvl: "b2", en: "fixed or unable to be removed", vn: "bị kẹt, mắc kẹt", syn: "lodged, jammed, trapped", ipa: "/stʌk/", context: "song stuck in your head" },
+        { w: "loop", lvl: "b2", en: "a repeated sequence", vn: "vòng lặp", syn: "cycle, repetition, recurrence", ipa: "/luːp/", context: "endless loop" },
+        { w: "earworm", lvl: "b2", en: "a catchy song that repeats in the mind", vn: "nhạc cửa miệng, ám ảnh", syn: "catchy tune, mental melody", ipa: "/ˈɪə.wɜːm/", context: "scientists call them earworms" },
+        { w: "questionnaire", lvl: "b2", en: "a set of written questions", vn: "bảng câu hỏi", syn: "survey, form, quiz", ipa: "/ˌkwes.tʃəˈneər/", context: "comes from surveys, questionnaires" },
+        { w: "tap to the beat", lvl: "b2", en: "to rhythmically touch in time with music", vn: "gõ theo nhịp", syn: "follow rhythm, drum along", ipa: "phrase", context: "tap to the beat of any earworm" },
+        { w: "unoccupied", lvl: "b2", en: "not busy, idle", vn: "không bận rộn, rảnh rỗi", syn: "idle, free, vacant", ipa: "/ʌnˈɒk.jə.paɪd/", context: "otherwise unoccupied" },
+        { w: "idly", lvl: "b2", en: "without purpose or activity", vn: "một cách nhàn rỗi", syn: "lazily, passively, inactively", ipa: "/ˈaɪd.li/", context: "sat idly for the next five minutes" },
+        { w: "exposed", lvl: "b2", en: "subjected to or made aware of", vn: "tiếp xúc, phơi nhiễm", syn: "subjected, uncovered, introduced", ipa: "/ɪkˈspəʊzd/", context: "been exposed to recently" },
+        { w: "tunes", lvl: "b2", en: "melodies or songs", vn: "giai điệu, bài hát", syn: "melodies, airs, ditties", ipa: "/tjuːnz/", context: "tunes getting heavy radio play" },
+        { w: "worm", lvl: "b2", en: "to move slowly and insidiously", vn: "luồn, len lỏi", syn: "slither, creep, infiltrate", ipa: "/wɜːm/", context: "worm their way into your subconscious" },
+        { w: "loops", lvl: "b2", en: "repeats continuously", vn: "lặp vòng", syn: "cycles, repeats, reiterates", ipa: "/luːps/", context: "loops back rather than moving on" },
+        { w: "yielded", lvl: "c1", en: "produced or gave (a result)", vn: "mang lại, tạo ra", syn: "produced, generated, returned", ipa: "/ˈjiːl.dɪd/", context: "yielded mixed results" },
+        { w: "pinpoint", lvl: "c1", en: "to locate exactly", vn: "xác định chính xác", syn: "identify, locate, specify", ipa: "/ˈpɪn.pɔɪnt/", context: "can't pinpoint a spot" },
+        { w: "spot", lvl: "b2", en: "a particular place or point", vn: "điểm, vị trí", syn: "location, point, site", ipa: "/spɒt/", context: "pinpoint a spot in the brain" },
+        { w: "deliberately", lvl: "c1", en: "intentionally, on purpose", vn: "cố ý, chủ tâm", syn: "intentionally, purposely, willfully", ipa: "/dɪˈlɪb.ər.ət.li/", context: "deliberately imagining music" },
+        { w: "recall", lvl: "b2", en: "to remember", vn: "nhớ lại", syn: "remember, recollect, retrieve", ipa: "/rɪˈkɔːl/", context: "asked to recall it" },
+        { w: "frontal", lvl: "c1", en: "relating to the front part of the brain", vn: "thuộc thùy trán", syn: "anterior, forehead region", ipa: "/ˈfrʌn.təl/", context: "left frontal portions" },
+        { w: "aural hooks", lvl: "c1", en: "catchy sonic elements designed to stick", vn: "móc âm thanh, giai điệu gây nghiện", syn: "earworms, catchy riffs, melodic hooks", ipa: "phrase", context: "aural 'hooks' designed to target the brain" },
+        { w: "punchy", lvl: "c1", en: "having a strong, impactful effect", vn: "mạnh mẽ, ấn tượng", syn: "forceful, dynamic, impactful", ipa: "/ˈpʌn.tʃi/", context: "punchy melodic phrases" },
+        { w: "cited", lvl: "b2", en: "referred to or mentioned", vn: "được trích dẫn, đề cập", syn: "quoted, referenced, mentioned", ipa: "/ˈsaɪ.tɪd/", context: "weren't cited as earworms" },
+        { w: "upbeat", lvl: "b2", en: "cheerful and optimistic; lively", vn: "lạc quan, vui vẻ", syn: "cheerful, positive, buoyant", ipa: "/ˈʌp.biːt/", context: "If you are energized and upbeat (paragraph C)" },
+        { w: "uptempo", lvl: "b2", en: "having a fast or energetic tempo", vn: "có nhịp độ nhanh", syn: "fast-paced, energetic, lively", ipa: "/ˈʌp.tem.pəʊ/", context: "earworm is likely to be uptempo (paragraph C)" },
+        { w: "fixates on", lvl: "c1", en: "focuses intently on; becomes obsessed with", vn: "tập trung, bám chặt vào", syn: "focuses on, becomes obsessed with", ipa: "phrase", context: "Songs the brain fixates on (paragraph D)" },
+        { w: "justification", lvl: "c1", en: "reason or explanation for something", vn: "lý do chính đáng, sự biện minh", syn: "reason, grounds, rationale", ipa: "/ˌdʒʌs.tɪ.fɪˈkeɪ.ʃən/", context: "a justification for research (Question 2)" },
+        { w: "intentionally", lvl: "c1", en: "deliberately, on purpose", vn: "cố ý, có chủ đích", syn: "deliberately, purposely, willfully", ipa: "/ɪnˈten.ʃən.əl.i/", context: "music that is intentionally memorable (Question 9)" },
+        { w: "regulate", lvl: "c1", en: "control or maintain the rate or speed of", vn: "điều chỉnh, kiểm soát", syn: "control, manage, adjust", ipa: "/ˈreɡ.jə.leɪt/", context: "unable to completely regulate how they think (Question 10)" }
+    ];
+
+    // populate vocabulary table
+    const tbodyElem = document.getElementById("vocab-table-body");
+    vocabulary.forEach(item => {
+        const badge = `<span class="level-badge" style="background:var(--${item.lvl}-color);color:white;">${item.lvl.toUpperCase()}</span>`;
+        tbodyElem.innerHTML += `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${badge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`;
+    });
+
+    // tooltip functions
+    function getTooltipContent(wordKey) {
+        const entry = vocabulary.find(v => v.w === wordKey);
+        if (entry) return `<b>📘 ${entry.w} (${entry.lvl.toUpperCase()})</b><i>${entry.ipa}</i><br>🇬🇧 <strong>${entry.en}</strong><br>🇻🇳 ${entry.vn}<br><div class="synonym">🔁 ${entry.syn}</div><div class="context">📖 ${entry.context || "Appears in the passage."}</div>`;
+        return `<b>🔍 ${wordKey}</b><br>Definition not available.`;
+    }
+    let activeTooltip = null, hideTimeout = null;
+    function showTooltip(e) {
+        const word = e.currentTarget.getAttribute('data-word');
+        if (!word) return;
+        if (hideTimeout) clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const rect = e.currentTarget.getBoundingClientRect();
+        const div = document.createElement('div'); div.className = 'dynamic-tooltip'; div.innerHTML = getTooltipContent(word);
+        document.body.appendChild(div);
+        const tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 8, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 10) top = rect.bottom + 8;
+        if (left < 10) left = 10;
+        if (left + tr.width > window.innerWidth - 10) left = window.innerWidth - tr.width - 10;
+        div.style.top = `${top}px`; div.style.left = `${left}px`;
+        activeTooltip = div;
+    }
+    function hideTooltip() { hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 150); }
+    function playPronunciation(word) { if (!word) return; const utterance = new SpeechSynthesisUtterance(word); utterance.lang = 'en-US'; utterance.rate = 0.9; window.speechSynthesis.cancel(); window.speechSynthesis.speak(utterance); }
+    function attachTooltipEvents(container = document) {
+        container.querySelectorAll('.v').forEach(el => {
+            el.removeEventListener('mouseenter', showTooltip);
+            el.removeEventListener('mouseleave', hideTooltip);
+            el.removeEventListener('click', (e) => { e.stopPropagation(); const w = el.getAttribute('data-word'); if(w) playPronunciation(w); });
+            el.addEventListener('mouseenter', showTooltip);
+            el.addEventListener('mouseleave', hideTooltip);
+            el.addEventListener('click', (e) => { e.stopPropagation(); const w = el.getAttribute('data-word'); if(w) playPronunciation(w); });
+        });
+    }
+    attachTooltipEvents(); // reading passage
+
+    // -------------------- QUIZ (preserved + highlighted justification, intentionally, regulate) --------------------
+    const correctMap = {
+        q1: "G", q2: "A", q3: "F", q4: "H",
+        q5: "wrist", q6: "emotions", q7: "entertained", q8: "challenging",
+        q9: "D", q10: "A", q11: "B", q12: "C", q13: "B"
+    };
+    let user = {
+        q1: "", q2: "", q3: "", q4: "",
+        q5: "", q6: "", q7: "", q8: "",
+        q9: "", q10: "", q11: "", q12: "", q13: ""
+    };
+    let submitted = false;
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        const sections = ['A','B','C','D','E','F','G','H'];
+        const q14data = [
+            { num: 1, text: "a description of the characteristics common to songs with earworms" },
+            { num: 2, text: `a <span class="v c1" data-word="justification">justification</span> for research into earworms` },
+            { num: 3, text: "a description of the brain's reaction to known and unknown songs" },
+            { num: 4, text: "details of proposed research into the frequency with which earworms occur in different age groups" }
+        ];
+        let tableHtml = `<div class="quiz-card"><div class="section-title">📌 Questions 1–4</div>
+        <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+        Reading Passage has eight paragraphs, <strong>A-H</strong>. Which paragraph contains the following information?<br>
+        Write the correct letter, <strong>A-H</strong>, in boxes 1-4.
+        </div>
+        <table class="matching-table"><thead><tr><th>Question</th>${sections.map(s => `<th>${s}</th>`).join('')}</tr></thead><tbody>`;
+        for (let q of q14data) {
+            tableHtml += `<tr><td class="question-cell"><strong>${q.num}.</strong> ${q.text}</td>`;
+            for (let s of sections) {
+                const checked = (user[`q${q.num}`] === s);
+                tableHtml += `<td class="radio-cell"><input type="radio" name="q${q.num}" value="${s}" ${checked ? 'checked' : ''} ${submitted ? 'disabled' : ''}></td>`;
+            }
+            tableHtml += `</tr>`;
+        }
+        tableHtml += `</tbody></table>`;
+        for (let q of q14data) tableHtml += `<div id="exp-${q.num}" class="explanation-box"></div>`;
+        tableHtml += `</div>`;
+
+        let summaryHtml = `<div class="quiz-card"><div class="section-title">📝 Questions 5–8</div>
+        <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+        Complete the summary below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>
+        Write your answers in boxes 5-8.
+        </div>
+        <div style="font-weight:700; margin-bottom:10px; font-size:0.75rem;">Earworms: research insights</div>
+        <div style="font-size:0.73rem; line-height:1.55;">
+        Researchers from Goldsmiths concluded that the music we imagine in our minds is quite similar to recordings.
+        They proved this by asking volunteers to record the rhythm of music using a monitor on their 
+        <span class="summary-input"><input type="text" id="inp-5" placeholder="5" ${submitted ? 'disabled' : ''} value="${user.q5}"></span>.
+        Further research has demonstrated that those who hear earworms more frequently have brains that may deal with 
+        <span class="summary-input"><input type="text" id="inp-6" placeholder="6" ${submitted ? 'disabled' : ''} value="${user.q6}"></span> 
+        differently from other people. Dr Stewart also believes that the brain is 
+        <span class="summary-input"><input type="text" id="inp-7" placeholder="7" ${submitted ? 'disabled' : ''} value="${user.q7}"></span> 
+        by earworms when it is not focused on a task. In fact, a reduction in the occurrence of earworms was found to be directly related to how 
+        <span class="summary-input"><input type="text" id="inp-8" placeholder="8" ${submitted ? 'disabled' : ''} value="${user.q8}"></span> 
+        the task was. Interestingly, volunteers' diaries revealed that the songs they heard inside their head reflected their moods, so the choice of music is not accidental.
+        </div>
+        <div id="exp-summary" class="explanation-box"></div>
+        </div>`;
+
+        const researchers = [
+            { code: "A", name: "Lauren Stewart" }, { code: "B", name: "Ira Hyman" },
+            { code: "C", name: "Andrea Halpern" }, { code: "D", name: "John Seabrook" }
+        ];
+        const statements9_13 = [
+            { num: 9, text: `Some musicians create music that is <span class="v c1" data-word="intentionally">intentionally</span> memorable.` },
+            { num: 10, text: `People are unable to completely <span class="v c1" data-word="regulate">regulate</span> how they think.` },
+            { num: 11, text: "We can remember songs without knowing that we have heard them." },
+            { num: 12, text: "Thinking about music has a similar effect on the brain to hearing music." },
+            { num: 13, text: "Earworms are more persistent when only a short section of the song is constantly replayed." }
+        ];
+        let peopleHtml = `<div class="quiz-card"><div class="section-title">👥 Questions 9–13</div>
+        <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+        Look at the following statements and the list of researchers below.<br>
+        Match each statement with the correct person, <strong>A, B, C or D</strong>.<br>
+        Write the correct letter <strong>A, B, C or D</strong> in boxes 9-13 on your answer sheet.<br>
+        <strong>NB</strong> You may use any letter more than once.<br><br>
+        <strong>List of researchers</strong><br>
+        A — Lauren Stewart &nbsp;&nbsp; B — Ira Hyman &nbsp;&nbsp; C — Andrea Halpern &nbsp;&nbsp; D — John Seabrook
+        </div>`;
+        for (let st of statements9_13) {
+            const selectedVal = user[`q${st.num}`] || "";
+            peopleHtml += `<div class="people-match-item">
+                <div class="people-statement"><strong>${st.num}.</strong> ${st.text}</div>
+                <select class="people-select" data-q="${st.num}" ${submitted ? 'disabled' : ''}>
+                    <option value="">— Select letter —</option>${researchers.map(r => `<option value="${r.code}" ${selectedVal === r.code ? 'selected' : ''}>${r.code}. ${r.name}</option>`).join('')}
+                </select></div><div id="exp-${st.num}" class="explanation-box"></div>`;
+        }
+        peopleHtml += `</div>`;
+
+        container.innerHTML = tableHtml + summaryHtml + peopleHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+
+        // Attach tooltip events to newly added quiz elements
+        attachTooltipEvents(container);
+
+        if (!submitted) {
+            for (let i = 1; i <= 4; i++) document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.addEventListener('change', (e) => { if(e.target.checked) user[`q${i}`] = e.target.value; }));
+            for (let i = 5; i <= 8; i++) document.getElementById(`inp-${i}`)?.addEventListener('input', (e) => { user[`q${i}`] = e.target.value.trim().toLowerCase(); });
+            document.querySelectorAll('.people-select').forEach(sel => sel.addEventListener('change', (e) => { user[`q${e.target.dataset.q}`] = e.target.value; }));
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz);
+        } else evaluateQuiz();
+    }
+
+    function getDetailedExplanation(qNum, correctAns, userAns) {
+        const details = {
+            1: "Paragraph G: 'Songs with earworm potential appear to share certain features: a repeating pattern of ups and downs in pitch, and an irregular musical interval.' → characteristics of earworm songs.",
+            2: "Paragraph A: justification for studying earworms: 'to explore the mysteries of memory and the part of the brain that is beyond our conscious control.' Also the illusion of control.",
+            3: "Paragraph F: Andrea Halpern’s study shows brain activation differences: familiar music activates right frontal/superior temporal areas; unfamiliar music activates left frontal portions.",
+            4: "Paragraph H: Drs Stewart and Halpern are recruiting participants to study earworm frequency across different age groups (stages of life).",
+            9: "John Seabrook (Paragraph G): describes producers pumping pop songs with 'hooks' designed to be memorable → musicians intentionally create memorable music.",
+            10: "Lauren Stewart (Paragraph A): 'The idea that we have full control over our thought processes is an illusion.'",
+            11: "Ira Hyman (Paragraph D): 'Even tunes you may have heard but didn't pay attention to can worm their way into your subconscious.'",
+            12: "Andrea Halpern (Paragraph F): 'deliberately imagining music and actually listening to music activate many of the same neurological networks.'",
+            13: "Ira Hyman (Paragraph E): fragments of songs repeat like a broken record → loops back and makes earworm more entrenched."
+        };
+        return details[qNum] || "Refer to passage context.";
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let totalScore = 0;
+        for (let i = 1; i <= 4; i++) {
+            const userAns = user[`q${i}`], correct = correctMap[`q${i}`];
+            const ok = (userAns === correct); if (ok) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) { expDiv.innerHTML = `<strong>${ok ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: ${userAns || '(not selected)'} | Correct: ${correct}<br><br><strong>📖 Explanation:</strong> ${getDetailedExplanation(i, correct, userAns)}`; expDiv.classList.add('show'); }
+        }
+        let summaryCorrect = 0, sumDetails = "";
+        for (let i = 5; i <= 8; i++) {
+            const ans = user[`q${i}`] || "", correct = correctMap[`q${i}`];
+            const ok = (ans === correct); if (ok) summaryCorrect++;
+            sumDetails += `<p><strong>${i}.</strong> Your: "${ans || 'blank'}" → ${ok ? '✓ Correct' : '✗ Wrong (correct: '+correct+')'}</p>`;
+            if(i===5) sumDetails += `<div class="word-detail"><strong>📖 wrist</strong> — device attached to their wrist (Paragraph B).</div>`;
+            if(i===6) sumDetails += `<div class="word-detail"><strong>📖 emotions</strong> — gray matter in areas processing emotions (Paragraph B).</div>`;
+            if(i===7) sumDetails += `<div class="word-detail"><strong>📖 entertained</strong> — 'sonic screen savers' keep the mind entertained (Paragraph C).</div>`;
+            if(i===8) sumDetails += `<div class="word-detail"><strong>📖 challenging</strong> — more challenging activity, less earworms (Paragraph C).</div>`;
+        }
+        totalScore += summaryCorrect;
+        const sumExp = document.getElementById('exp-summary');
+        if (sumExp) { sumExp.innerHTML = `<strong>📋 Summary results (5-8)</strong>${sumDetails}`; sumExp.classList.add('show'); }
+        for (let i = 9; i <= 13; i++) {
+            const ans = user[`q${i}`], correct = correctMap[`q${i}`];
+            const ok = (ans === correct); if (ok) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) { let rName = {A:"Lauren Stewart",B:"Ira Hyman",C:"Andrea Halpern",D:"John Seabrook"}[correct] || ""; expDiv.innerHTML = `<strong>${ok ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: ${ans || 'none'} | Correct: ${correct} (${rName})<br><br><strong>📖 Explanation:</strong> ${getDetailedExplanation(i, correct, ans)}`; expDiv.classList.add('show'); }
+        }
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / 13`;
+        document.querySelectorAll('input, select, button').forEach(el => { if(el.id !== 'resetQuizBtn') el.disabled = true; });
+        const sb = document.getElementById('submitBtn'); if(sb) sb.disabled = true;
+    }
+
+    function resetAll() {
+        user = { q1:"",q2:"",q3:"",q4:"", q5:"",q6:"",q7:"",q8:"", q9:"",q10:"",q11:"",q12:"",q13:"" };
+        submitted = false;
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
